@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Customer Dashboard</h1>
+        <form method="POST" action="/customer_dashboard">
+            <input type="text" name="district" placeholder="District" required>
+            <input type="text" name="city" placeholder="City" required>
+            <button type="submit">Search Pharmacies</button>
+        </form>
+
+        <!-- Display flash messages, excluding those from the owner side -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <ul class="flash-messages">
+                    {% for category, message in messages %}
+                        {% if category != 'success' %}
+                            <li class="{{ category }}">{{ message }}</li>
+                        {% endif %}
+                    {% endfor %}
+                </ul>
+            {% endif %}
+        {% endwith %}
+
+        {% if pharmacies %}
+        <h2>Pharmacies in your area</h2>
+        <div class="pharmacy-grid">
+            {% for pharmacy in pharmacies %}
+                <div class="pharmacy-card" onclick="window.location='/medicine_table/{{ pharmacy.id }}'">
+                    <h4>{{ pharmacy.pharmacy_name }}</h4>
+                    <p>Owner: {{ pharmacy.name }}</p>
+                    <p>District: {{ pharmacy.district }}</p>
+                    <p>City: {{ pharmacy.city }}</p>
+                </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>

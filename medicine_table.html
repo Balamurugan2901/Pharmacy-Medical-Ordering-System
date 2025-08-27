@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medicine Table</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Medicine Table for {{ pharmacy.pharmacy_name }}</h1>
+        <table>
+            <thead>
+                <tr>
+                    <th>Medicine Name</th>
+                    <th>Amount</th>
+                    <th>Stock Available</th>
+                    <th>Order</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for medicine in pharmacy.medicines %}
+                    <tr>
+                        <td>{{ medicine.name }}</td>
+                        <td>{{ medicine.amount }}</td>
+                        <td>{{ medicine.stock_available }}</td>
+                        <td>
+                            {% if medicine.stock_available == 'No' %}
+                                <a href="{{ url_for('order_form', pharmacy_id=pharmacy.id) }}">
+                                    <button>Order</button>
+                                </a>
+                            {% else %}
+                                <p>Available</p>
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
